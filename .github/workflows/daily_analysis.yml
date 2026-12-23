@@ -222,10 +222,11 @@ jobs:
             unset AIHUBMIX_KEY
             export OPENAI_API_KEY="$DASHSCOPE_API_KEY"
             export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
-            export OPENAI_MODEL="qwen-plus"
+            export OPENAI_MODEL="qwen4-max"
             export LITELLM_MODEL="openai/$OPENAI_MODEL"
+            export LITELLM_FALLBACK_MODELS="openai/qwen3.8-flash"
             if [ -n "$GEMINI_API_KEY" ]; then
-              export LITELLM_FALLBACK_MODELS="gemini/$GEMINI_MODEL,gemini/${GEMINI_MODEL_FALLBACK#gemini/}"
+              LITELLM_FALLBACK_MODELS+=",gemini/${GEMINI_MODEL#gemini/},gemini/${GEMINI_MODEL_FALLBACK#gemini/}"
             fi
           fi
 

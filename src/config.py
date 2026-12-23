@@ -1226,6 +1226,11 @@ def extra_litellm_params(model: str, config: Config) -> Dict[str, Any]:
     if model.startswith("openai/") or "/" not in model:
         if config.openai_base_url:
             params["api_base"] = config.openai_base_url
+        # Reserve the report's output budget for the response, including short market reviews.
+        if config.openai_base_url == "https://dashscope.aliyuncs.com/compatible-mode/v1" and model in (
+            "openai/qwen4-max", "openai/qwen3.8-flash",
+        ):
+            params["extra_body"] = {"enable_thinking": False}
         if config.openai_base_url and "aihubmix.com" in config.openai_base_url:
             params["extra_headers"] = {"APP-Code": "GPIJ3886"}
     return params

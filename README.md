@@ -85,7 +85,7 @@
 | Secret 名称 | 说明 | 必填 |
 |------------|------|:----:|
 | `AIHUBMIX_KEY` | [AIHubMix](https://aihubmix.com/?aff=CfMq) API Key，一 Key 切换使用全系模型，免费模型可用 | 可选 |
-| `DASHSCOPE_API_KEY` | 每日股票分析工作流使用的[阿里云百炼北京地域 API Key](https://help.aliyun.com/zh/model-studio/get-api-key)。配置后首选 `qwen-plus`，如同时配置 Gemini，则在调用失败时依次尝试 `GEMINI_MODEL` 和 `GEMINI_MODEL_FALLBACK`。 | 可选 |
+| `DASHSCOPE_API_KEY` | 每日股票分析工作流使用的[阿里云百炼北京地域 API Key](https://help.aliyun.com/zh/model-studio/get-api-key)。首选 `qwen4-max`，调用失败时尝试 `qwen3.8-flash`，两者均使用非思考模式。如同时配置 Gemini，百炼调用均失败后依次尝试 `GEMINI_MODEL` 和 `GEMINI_MODEL_FALLBACK`。 | 可选 |
 | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/) 获取免费 Key（需科学上网） | 可选 |
 | `ANTHROPIC_API_KEY` | [Anthropic Claude](https://console.anthropic.com/) API Key | 可选 |
 | `ANTHROPIC_MODEL` | Claude 模型（如 `claude-3-5-sonnet-20241022`） | 可选 |
