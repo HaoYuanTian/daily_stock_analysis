@@ -85,6 +85,7 @@
 | Secret 名称 | 说明 | 必填 |
 |------------|------|:----:|
 | `AIHUBMIX_KEY` | [AIHubMix](https://aihubmix.com/?aff=CfMq) API Key，一 Key 切换使用全系模型，免费模型可用 | 可选 |
+| `DASHSCOPE_API_KEY` | 每日股票分析工作流使用的[阿里云百炼北京地域 API Key](https://help.aliyun.com/zh/model-studio/get-api-key)。配置后首选 `qwen-plus`，如同时配置 Gemini，则在调用失败时依次尝试 `GEMINI_MODEL` 和 `GEMINI_MODEL_FALLBACK`。 | 可选 |
 | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/) 获取免费 Key（需科学上网） | 可选 |
 | `ANTHROPIC_API_KEY` | [Anthropic Claude](https://console.anthropic.com/) API Key | 可选 |
 | `ANTHROPIC_MODEL` | Claude 模型（如 `claude-3-5-sonnet-20241022`） | 可选 |
@@ -93,7 +94,7 @@
 | `OPENAI_MODEL` | 模型名称（如 `gemini-3.1-pro-preview`、`gemini-3-flash-preview`、`gpt-5.2`） | 可选 |
 | `OPENAI_VISION_MODEL` | 图片识别专用模型（部分第三方模型不支持图像；不填则用 `OPENAI_MODEL`） | 可选 |
 
-> 注：AI 优先级 Gemini > Anthropic > OpenAI（含 AIHubmix），至少配置一个。`AIHUBMIX_KEY` 无需配置 `OPENAI_BASE_URL`，系统自动适配。图片识别需 Vision 能力模型。DeepSeek 思考模式（deepseek-reasoner、deepseek-r1、qwq、deepseek-chat）按模型名自动识别，无需额外配置。
+> 未配置百炼时，工作流按 Gemini > Anthropic > OpenAI（含 AIHubmix）的顺序选择模型，至少配置一个。`AIHUBMIX_KEY` 无需配置 `OPENAI_BASE_URL`，系统自动适配。图片识别需 Vision 能力模型。DeepSeek 思考模式（deepseek-reasoner、deepseek-r1、qwq、deepseek-chat）按模型名自动识别，无需额外配置。
 
 <details>
 <summary><b>通知渠道配置</b>（点击展开，至少配置一个）</summary>

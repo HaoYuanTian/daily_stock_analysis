@@ -110,7 +110,7 @@ jobs:
           # ==========================================
           # AI 配置
           # ==========================================
-          # Gemini AI（主选）
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || secrets.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           GEMINI_MODEL_FALLBACK: ${{ vars.GEMINI_MODEL_FALLBACK || secrets.GEMINI_MODEL_FALLBACK || 'gemini-2.5-flash' }}
@@ -217,6 +217,18 @@ jobs:
           REALTIME_SOURCE_PRIORITY: ${{ vars.REALTIME_SOURCE_PRIORITY || 'hithink,tencent,akshare_sina,efinance,akshare_em' }}
           
         run: |
+          # Use Bailian's Beijing endpoint with the existing OpenAI-compatible client.
+          if [ -n "$DASHSCOPE_API_KEY" ]; then
+            unset AIHUBMIX_KEY
+            export OPENAI_API_KEY="$DASHSCOPE_API_KEY"
+            export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+            export OPENAI_MODEL="qwen-plus"
+            export LITELLM_MODEL="openai/$OPENAI_MODEL"
+            if [ -n "$GEMINI_API_KEY" ]; then
+              export LITELLM_FALLBACK_MODELS="gemini/$GEMINI_MODEL,gemini/${GEMINI_MODEL_FALLBACK#gemini/}"
+            fi
+          fi
+
           # 判断运行模式
           MODE="${{ github.event.inputs.mode || 'full' }}"
           
@@ -232,9 +244,10 @@ jobs:
           echo "📋 配置检查"
           echo "=========================================="
           echo "【AI 配置】"
-          echo "  Gemini API Key: $([ -n "$GEMINI_API_KEY" ] && echo '✅ 已配置' || echo '❌ 未配置')"
+          echo "  百炼 API Key:   $([ -n "$DASHSCOPE_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
+          echo "  Gemini API Key: $([ -n "$GEMINI_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
           echo "  AIHubMix Key:   $([ -n "$AIHUBMIX_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
-          echo "  OpenAI API Key: $([ -n "$OPENAI_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
+          echo "  OpenAI 兼容模型: ${OPENAI_MODEL:-未指定}"
           echo "  Anthropic Key:  $([ -n "$ANTHROPIC_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
           echo ""
           echo "【搜索引擎】"

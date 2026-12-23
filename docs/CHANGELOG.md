@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- 每日股票分析工作流支持通过 `DASHSCOPE_API_KEY` 优先调用阿里云百炼 Qwen-Plus，调用失败时可回退到已配置的 Gemini 模型。
 - 新增可选同花顺金融数据源，为 A 股个股及场内 ETF 日线、行情快照、主要指数及个股新闻提供首选数据，保留原有回退路径。
 
 ### Changed
